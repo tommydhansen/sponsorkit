@@ -465,17 +465,17 @@ if (await nag.due(fc => fc.active().length === 0)) {
 
 ### 7.8 Per-language surface
 
-| | JS/TS | .NET | Python | Go | Rust |
-|---|---|---|---|---|---|
-| Package | `@sponsorkit/sdk` | `Sponsorkit` | `sponsorkit` | `github.com/ffMathy/sponsorkit/sdks/go` | `sponsorkit` |
-| Get | `getFinancialContribution()` | `GetFinancialContributionAsync(ct)` | `get_financial_contribution()` / `aget_…` | `GetFinancialContribution(ctx)` | `get_financial_contribution(GetOptions::default()).await?` |
-| Sign in | popup, redirect, loopback, paste | loopback, paste | loopback, paste | loopback, paste | loopback, paste |
-| UI elements | ✅ | – | – | – | – |
-| Checkout, nag, cache, mock, error contract, `verifySession` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Runtime floor | Node 20+, Bun, Deno, evergreen browsers | netstandard2.0 / net8.0 | 3.10+ | Go 1.23+ | MSRV 1.85 |
-| Runtime deps | none | System.Text.Json (netstandard only) | `httpx` | stdlib | `reqwest` (rustls), `serde`, `tokio` |
+| | JS/TS | .NET | Python | Go | Rust | PHP |
+|---|---|---|---|---|---|---|
+| Package | `@sponsorkit/sdk` | `Sponsorkit` | `sponsorkit` | `github.com/ffMathy/sponsorkit/sdks/go` | `sponsorkit` | `sponsorkit/sponsorkit` |
+| Get | `getFinancialContribution()` | `GetFinancialContributionAsync(ct)` | `get_financial_contribution()` / `aget_…` | `GetFinancialContribution(ctx)` | `get_financial_contribution(GetOptions::default()).await?` | `getFinancialContribution()` |
+| Sign in | popup, redirect, loopback, paste | loopback, paste | loopback, paste | loopback, paste | loopback, paste | loopback, paste |
+| UI elements | ✅ | – | – | – | – | – |
+| Checkout, nag, cache, mock, error contract, `verifySession` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Runtime floor | Node 20+, Bun, Deno, evergreen browsers | netstandard2.0 / net8.0 | 3.10+ | Go 1.23+ | MSRV 1.85 | PHP 8.1+ |
+| Runtime deps | none | System.Text.Json (netstandard only) | `httpx` | stdlib | `reqwest` (rustls), `serde`, `tokio` | `ext-curl`, `ext-json` |
 
-All five SDKs ship together in v1.
+The JS/TS, .NET, Python, Go and Rust SDKs ship together in v1; the PHP SDK follows the same contract and passes the same conformance suite.
 
 ### 7.9 Conformance suite
 

@@ -380,7 +380,7 @@ Every SDK must accept the following options, using names idiomatic to its langua
 - JS: `process.env.NODE_ENV === "development"`.
 - Python: `sys.flags.dev_mode`.
 
-Otherwise it is off. Go, Rust and .NET have no implicit signal.
+Otherwise it is off. Go, Rust, .NET and PHP have no implicit signal.
 
 ## 7.0 Robustness rules (all SDKs)
 
