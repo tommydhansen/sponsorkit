@@ -1,6 +1,6 @@
 # Sponsorkit SDK conformance kit
 
-Every Sponsorkit SDK (JS/TS, .NET, Python, Go, Rust) must pass the scenarios in this directory. The kit is language-neutral. It contains:
+Every Sponsorkit SDK (JS/TS, .NET, Python, Go, Rust, PHP) must pass the scenarios in this directory. The kit is language-neutral. It contains:
 
 | Path | What it is |
 |---|---|
@@ -260,7 +260,7 @@ A matcher is plain JSON with a few `$` operators:
 | `{"$exact": v}` | Deep equality with no subset rule. Keys whose value is `undefined` are ignored. |
 | `{"$absent": true}` | The value is missing **or `null`**. |
 | `{"$any": true}` | The value is present, and may be `null`. |
-| `{"$regex": "…"}` | A string matching the pattern. Patterns use only syntax common to ECMAScript, .NET, Python, Go RE2 and Rust `regex`. |
+| `{"$regex": "…"}` | A string matching the pattern. Patterns use only syntax common to ECMAScript, .NET, Python, Go RE2, Rust `regex` and PHP PCRE. |
 | `{"$type": t}` | `t` is one of `string`, `number`, `integer`, `boolean`, `null`, `object`, `array`, or `datetime` (an ISO-8601 date-time with `Z` or an offset). |
 | `{"$len": n}` | An array or string of length `n`. |
 | `{"$oneOf": [m…]}` | Any of the given matchers matches. |

@@ -12,7 +12,7 @@ const fc = await sk.getFinancialContribution();
 if (fc.signedIn && fc.active().length === 0) showAd();
 ```
 
-It works with GitHub Sponsors and Open Collective. SDKs: JS/TS (`npm i @sponsorkit/sdk`), .NET (`dotnet add package Sponsorkit`), Python (`pip install sponsorkit`), Go (`go get github.com/ffMathy/sponsorkit/sdks/go`) and Rust (`cargo add sponsorkit`). With them you can:
+It works with GitHub Sponsors and Open Collective. SDKs: JS/TS (`npm i @sponsorkit/sdk`), .NET (`dotnet add package Sponsorkit`), Python (`pip install sponsorkit`), Go (`go get github.com/ffMathy/sponsorkit/sdks/go`), Rust (`cargo add sponsorkit`) and PHP (`composer require sponsorkit/sponsorkit`). With them you can:
 
 - check what the current user has contributed (`getFinancialContribution()`),
 - send users to contribute (`openCheckout()`),
@@ -36,7 +36,7 @@ Sponsorkit runs in two places: the **site** (`web/`: landing page, docs and the 
 | `app/` | The stateless, API-only Cloudflare Worker (`api.sponsorkit.io`): API, OAuth, sealed sessions |
 | `web/` | The static site on GitHub Pages: landing page, docs, `/connect/`, `/checkout/` |
 | `packages/shared/` | Shared Zod schemas and types |
-| `sdks/{js,dotnet,python,go,rust}/` | The SDKs |
+| `sdks/{js,dotnet,python,go,rust,php}/` | The SDKs |
 | `sdks/conformance/` | The conformance kit every SDK passes |
 | `docs/SPEC.md`, `docs/PROTOCOL.md` | The design and the normative wire protocol |
 

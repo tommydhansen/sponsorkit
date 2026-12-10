@@ -270,6 +270,31 @@ jobs:
         working-directory: sdks/rust
         run: cargo test
 
+  sdk-php:
+    name: SDK (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.1", "8.4"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, mbstring
+          coverage: none
+          tools: composer
+      - name: Test
+        working-directory: sdks/php
+        run: |
+          composer validate --strict
+          composer install --no-interaction --no-progress
+          composer lint
+          vendor/bin/phpunit
+
   deploy-site:
     name: Deploy site to GitHub Pages
     needs: [typescript, web]
