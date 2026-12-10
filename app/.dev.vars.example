@@ -48,3 +48,8 @@ GITHUB_METADATA_TOKEN=
 # GITHUB_API_BASE=https://api.github.com
 # OPENCOLLECTIVE_BASE=https://opencollective.com
 # OPENCOLLECTIVE_API_BASE=https://api.opencollective.com
+
+# Open Collective staging mode: sign-in, contributions, target metadata and checkout links all use
+# https://staging.opencollective.com and https://api-staging.opencollective.com. Create the OAuth app
+# on staging.opencollective.com and put its id/secret in OPENCOLLECTIVE_CLIENT_ID/_SECRET above.
+# OPENCOLLECTIVE_STAGING=true

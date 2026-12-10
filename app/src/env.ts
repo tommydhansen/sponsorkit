@@ -25,6 +25,12 @@ export interface Env {
   GITHUB_API_BASE?: string;
   OPENCOLLECTIVE_BASE?: string;
   OPENCOLLECTIVE_API_BASE?: string;
+  /**
+   * `"true"` or `"1"`: use Open Collective's staging environment (staging.opencollective.com and
+   * api-staging.opencollective.com) instead of production. OPENCOLLECTIVE_BASE and
+   * OPENCOLLECTIVE_API_BASE still win when set. Staging needs its own OAuth app, created on staging.
+   */
+  OPENCOLLECTIVE_STAGING?: string;
 
   RL_AUTH?: RateLimitBinding;
   RL_REFRESH?: RateLimitBinding;
@@ -48,12 +54,22 @@ function trimSlash(s: string): string {
   return s.replace(/\/+$/, "");
 }
 
+export const OC_PRODUCTION = { base: "https://opencollective.com", api: "https://api.opencollective.com" } as const;
+export const OC_STAGING = { base: "https://staging.opencollective.com", api: "https://api-staging.opencollective.com" } as const;
+
+/** True when OPENCOLLECTIVE_STAGING is `true`/`1` (case-insensitive, surrounding spaces ignored). */
+export function isOpenCollectiveStaging(env: Env): boolean {
+  const v = env.OPENCOLLECTIVE_STAGING?.trim().toLowerCase();
+  return v === "true" || v === "1";
+}
+
 export function providerUrls(env: Env): ProviderUrls {
+  const oc = isOpenCollectiveStaging(env) ? OC_STAGING : OC_PRODUCTION;
   return {
     githubOAuth: trimSlash(env.GITHUB_OAUTH_BASE || "https://github.com"),
     githubApi: trimSlash(env.GITHUB_API_BASE || "https://api.github.com"),
-    ocBase: trimSlash(env.OPENCOLLECTIVE_BASE || "https://opencollective.com"),
-    ocApi: trimSlash(env.OPENCOLLECTIVE_API_BASE || "https://api.opencollective.com"),
+    ocBase: trimSlash(env.OPENCOLLECTIVE_BASE || oc.base),
+    ocApi: trimSlash(env.OPENCOLLECTIVE_API_BASE || oc.api),
   };
 }
 

@@ -148,6 +148,14 @@ describe("Open Collective URL", () => {
     expect(once.searchParams.has("interval")).toBe(false);
     expect(once.searchParams.get("amount")).toBe("5");
   });
+  it("follows the API to Open Collective staging, and ignores other hosts", () => {
+    const staging = new URL(openCollectiveCheckoutUrl(oc({ url: "https://staging.opencollective.com/sponsorkit" }), {}, ORIGIN));
+    expect(staging.origin + staging.pathname).toBe("https://staging.opencollective.com/sponsorkit/donate");
+    for (const url of ["https://evil.example/sponsorkit", "http://staging.opencollective.com/x", "not a url", null]) {
+      const u = new URL(openCollectiveCheckoutUrl(oc({ url }), {}, ORIGIN));
+      expect(u.origin).toBe("https://opencollective.com");
+    }
+  });
   it("omits amount when not given", () => {
     const url = openCollectiveCheckoutUrl(oc(), {}, ORIGIN);
     expect(url).toBe(`https://opencollective.com/sponsorkit/donate?redirect=${encodeURIComponent(`${ORIGIN}/checkout/thanks/`)}`);

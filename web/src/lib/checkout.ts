@@ -184,6 +184,24 @@ export function describeOffer(option: ProviderOption, opts: CheckoutOptions, loc
   return opts.frequency ? `Any amount${per}` : "Any amount, once or recurring";
 }
 
+const OC_PRODUCTION_BASE = "https://opencollective.com";
+/** Open Collective hosts a checkout may send supporters to. */
+const OC_CHECKOUT_HOSTS = new Set(["opencollective.com", "staging.opencollective.com"]);
+
+/**
+ * The Open Collective origin to check out on: the one in the API's `info.url` when it's production or
+ * staging (so an API in staging mode sends supporters to staging), otherwise production.
+ */
+export function openCollectiveBase(info: TargetInfo): string {
+  if (!info.url) return OC_PRODUCTION_BASE;
+  try {
+    const u = new URL(info.url);
+    return u.protocol === "https:" && OC_CHECKOUT_HOSTS.has(u.hostname) ? u.origin : OC_PRODUCTION_BASE;
+  } catch {
+    return OC_PRODUCTION_BASE;
+  }
+}
+
 /** Open Collective donate URL; `redirect` is site page `/checkout/thanks/` (PROTOCOL §6). */
 export function openCollectiveCheckoutUrl(info: TargetInfo, opts: CheckoutOptions, siteBaseUrl: string): string {
   const q = new URLSearchParams();
@@ -193,7 +211,7 @@ export function openCollectiveCheckoutUrl(info: TargetInfo, opts: CheckoutOption
   if (opts.frequency === "monthly") q.set("interval", "month");
   else if (opts.frequency === "yearly") q.set("interval", "year");
   q.set("redirect", `${siteBaseUrl.replace(/\/+$/, "")}/checkout/thanks/`);
-  return `https://opencollective.com/${encodeURIComponent(info.account)}/donate?${q.toString()}`;
+  return `${openCollectiveBase(info)}/${encodeURIComponent(info.account)}/donate?${q.toString()}`;
 }
 
 export function checkoutUrl(info: TargetInfo, opts: CheckoutOptions, siteBaseUrl: string): string {

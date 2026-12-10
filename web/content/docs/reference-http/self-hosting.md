@@ -147,6 +147,7 @@ To change the API hostname later, change the route, `PUBLIC_ORIGIN` and both OAu
 |---|---|
 | `GITHUB_OAUTH_BASE`, `GITHUB_API_BASE` | GitHub URLs (default `https://github.com`, `https://api.github.com`). For tests. |
 | `OPENCOLLECTIVE_BASE`, `OPENCOLLECTIVE_API_BASE` | Open Collective URLs (default `https://opencollective.com`, `https://api.opencollective.com`). For tests. |
+| `OPENCOLLECTIVE_STAGING` | `true` (or `1`) to use Open Collective's staging environment: `https://staging.opencollective.com` and `https://api-staging.opencollective.com`. The OAuth app must be created on staging, and the site's checkout links follow (they're built from the `url` that `/api/v1/targets` returns). `OPENCOLLECTIVE_BASE`/`OPENCOLLECTIVE_API_BASE` still win when set. |
 
 ## 4. Build and host the site
 
